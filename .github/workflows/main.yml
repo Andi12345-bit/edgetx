@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v2.11.9
+          repository: EdgeTX/edgetx
+          ref: v2.12.6
           submodules: recursive
 
       - name: Build Pocket RU
@@ -21,5 +22,5 @@ jobs:
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
         with:
-          name: pocket-ru-firmware
+          name: pocket-ru-2.12.6
           path: build/pocket/firmware.bin
