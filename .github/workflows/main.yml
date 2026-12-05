@@ -17,7 +17,7 @@ jobs:
       - name: Compile
         run: |
           mkdir -p build && cd build
-          cmake -DPCB=X7 -DPCBREV=POCKET -DTRANSLATIONS=RU -DHELI=NO -DBLUETOOTH=NO -DINTERNAL_MODULE_CRSF=ON -DINTERNAL_MODULE_MULTI=OFF -DEXTERNAL_MODULE_MULTI=OFF -DDSMP=NO -DSBUS=NO -DFSKY=NO -DLUA=YES -DGVARS=YES -DCMAKE_BUILD_TYPE=Release ..
+          cmake -DPCB=X7 -DPCBREV=POCKET -DTRANSLATIONS=RU -DHELI=NO -DBLUETOOTH=NO -DPXX2=NO -DINTERNAL_MODULE_CRSF=ON -DINTERNAL_MODULE_MULTI=OFF -DEXTERNAL_MODULE_MULTI=OFF -DDSMP=NO -DSBUS=NO -DFSKY=NO -DLUA=YES -DGVARS=YES -DCMAKE_BUILD_TYPE=Release ..
           if ! make -j$(nproc) firmware > build.log 2>&1; then
             echo "::error::$(tail -n 10 build.log | tr '\n' ' ')"
             exit 1
