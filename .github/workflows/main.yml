@@ -15,10 +15,10 @@ jobs:
           submodules: recursive
 
       - name: Compile
-        run: cmake --preset pocket -DTRANSLATIONS=RU && cmake --build build/pocket --target firmware -j$(nproc)
+        run: mkdir -p build && cd build && cmake -DPCB=X7 -DPCBREV=POCKET -DTRANSLATIONS=RU -DGVARS=YES -DLUA=YES -DINTERNAL_MODULE_CRSF=ON -DCMAKE_BUILD_TYPE=Release .. && make -j$(nproc) firmware
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: pocket-ru-2.12.6
-          path: build/pocket/firmware.bin
+          path: build/firmware.bin
