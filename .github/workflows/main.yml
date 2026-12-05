@@ -6,7 +6,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/edgetx/edgetx-builder:latest
+      image: ghcr.io/edgetx/edgetx-dev:latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,12 +15,11 @@ jobs:
 
       - name: Build Pocket RU
         run: |
-          mkdir build && cd build
-          cmake -DPCB=X7 -DPCBREV=POCKET -DTRANSLATIONS=RU -DGVARS=YES -DLUA=YES -DINTERNAL_MODULE_CRSF=ON -DCMAKE_BUILD_TYPE=Release ..
-          make -j$(nproc) firmware
+          cmake --preset pocket -DTRANSLATIONS=RU
+          cmake --build build/pocket --target firmware -j$(nproc)
 
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
         with:
           name: pocket-ru-firmware
-          path: build/firmware.bin
+          path: build/pocket/firmware.bin
