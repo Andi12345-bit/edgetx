@@ -18,13 +18,10 @@ jobs:
         run: |
           mkdir -p build && cd build
           cmake -DPCB=X7 -DPCBREV=POCKET -DTRANSLATIONS=RU -DHELI=NO -DBLUETOOTH=NO -DGHOST=NO -DAFHDS3=NO -DINTERNAL_MODULE_CRSF=ON -DINTERNAL_MODULE_MULTI=OFF -DEXTERNAL_MODULE_MULTI=OFF -DDSMP=NO -DSBUS=NO -DFSKY=NO -DLUA=YES -DGVARS=YES -DCMAKE_BUILD_TYPE=Release ..
-          if ! make -j$(nproc) firmware > build.log 2>&1; then
-            echo "::error::$(tail -n 10 build.log | tr '\n' ' ')"
-            exit 1
-          fi
+          make -j$(nproc) firmware
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: pocket-ru-2.12.6
-          path: build/firmware.bin
+          path: build/**/firmware.bin
