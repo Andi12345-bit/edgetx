@@ -14,12 +14,10 @@ jobs:
           ref: v2.12.6
           submodules: recursive
 
-      - name: Build Pocket RU
-        run: |
-          cmake --preset pocket -DTRANSLATIONS=RU
-          cmake --build build/pocket --target firmware -j$(nproc)
+      - name: Compile
+        run: cmake --preset pocket -DTRANSLATIONS=RU && cmake --build build/pocket --target firmware -j$(nproc)
 
-      - name: Upload Firmware
+      - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: pocket-ru-2.12.6
