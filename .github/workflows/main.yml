@@ -1,4 +1,4 @@
-name: Build Pocket RU
+name: Build Boxer RU Full 2.12.6
 on:
   workflow_dispatch:
 
@@ -17,11 +17,11 @@ jobs:
       - name: Compile
         run: |
           mkdir -p build && cd build
-          cmake -DPCB=X7 -DPCBREV=POCKET -DTRANSLATIONS=RU -DHELI=NO -DBLUETOOTH=NO -DGHOST=NO -DAFHDS3=NO -DINTERNAL_MODULE_CRSF=ON -DINTERNAL_MODULE_MULTI=OFF -DEXTERNAL_MODULE_MULTI=OFF -DDSMP=NO -DSBUS=NO -DFSKY=NO -DLUA=YES -DGVARS=YES -DCMAKE_BUILD_TYPE=Release ..
+          cmake -DPCB=X7 -DPCBREV=BOXER -DTRANSLATIONS=RU -DHELI=YES -DBLUETOOTH=NO -DGHOST=YES -DAFHDS3=YES -DINTERNAL_MODULE_CRSF=ON -DINTERNAL_MODULE_MULTI=OFF -DEXTERNAL_MODULE_MULTI=ON -DDSMP=YES -DSBUS=YES -DFSKY=YES -DLUA=YES -DGVARS=YES -DCMAKE_BUILD_TYPE=Release ..
           make -j$(nproc) firmware
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: pocket-ru-2.12.6
+          name: boxer-ru-full-2.12.6
           path: build/**/firmware.bin
